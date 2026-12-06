@@ -2,7 +2,7 @@
   "name": "com.unity.netcode.gameobjects",
   "displayName": "Netcode for GameObjects",
   "description": "Netcode for GameObjects is a high-level netcode SDK that provides networking capabilities to GameObject/MonoBehaviour workflows within Unity and sits on top of underlying transport layer.",
-  "version": "3.2.1",
+  "version": "3.3.0",
   "unity": "6000.7",
   "unityRelease": "0b8",
   "dependencies": {
@@ -18,15 +18,15 @@
     }
   ],
   "_upm": {
-    "changelog": "### Changed\n\n- Updated the upgrade guide that removes the note about the unified netcode being experimental."
+    "changelog": "### Added\n\n- `netcode.gameobjects get_object` returns each NetworkBehaviour's `NetworkVariable` and `NetworkList` values as the peer sees them, and the child path of nested behaviours. `--behaviour` limits the values to one behaviour type, and `--variables false` gives the previous short form. (#4258)\n- `netcode.gameobjects audit` checks in-scene NetworkObjects for a missing network id (`GlobalObjectIdHash` 0, or a prefab instance still carrying its prefab's id), and takes `--scope scenes` to run only that check. (#4258)\n- ILPP diagnostic errors should now be clickable in the editor to go to the source of the issue. (#4250)\n- `NetworkManager.Awake`, `OnEnable` and `OnDestroy` are now `protected virtual`, so a class derived from `NetworkManager` can override them. Overrides must call the base method. (#4244)\n\n### Changed\n\n- The `netcode.gameobjects` CLI command parameters are now kebab-case, matching the `com.unity.pipeline` convention, for example `--dry-run`, `--client-id`, `--min-clients` and `--delay-ms`. The old snake_case names are refused. Command names and result fields are unchanged. The commands now require `com.unity.pipeline` 1.0.0 or later, which refuses unknown parameter names instead of ignoring them. (#4256)\n\n### Fixed\n\n- Fixed the Multiplayer Tools RPC received metric reporting 0 bytes for RPCs without parameters. It now reports the received message size, matching the RPC sent metric. (#4257)\n- Issue where a `NetworkObject` added to a scene before the scene was first saved, for example by an editor script, was saved without an id of its own: a `GlobalObjectIdHash` of 0, so it never spawned, or for a prefab instance the prefab's id, shared by every instance. Saving the scene, or saving it as a copy, now assigns the missing ids and saves it again. (#4258)\n- Fixed issue where a `NetworkTransform` component placed on the child of the `NetworkObject` component failed to render the inspector. (#4261)\n- Issue where every `NetworkObject` that started before a session logged a \"Did not register because there is no session in progress!\" warning when `NetworkManager.LogLevel` was `Developer`. Only `GhostObject` instances log it now. (#4245)\n- Fixed a NullReferenceException that would be thrown if a MonoBehaviour derived from NetworkManager defines its own Awake or OnEnable. (#4244)\n- Issue where, on Unity 7000.0.0a12 and later, the unified bootstrap created a second world that ran a duplicate of every default system next to the default world. (#4243)\n- Ensured a useful and human readable error is logged when a NetworkVariable is trying to serialize a private or protected type. (#4239)\n- Issue where `NetworkAnimator` logged an error for a trigger-conditioned transition into an Exit node, and a client that joined during that transition, or during one into a sub-state machine, did not synchronize with it. Transitions that pass through Exit, Entry or sub-state machine nodes now resolve to the state they reach, and a late-joining client cross-fades from the matching originating state when several states transition into the same destination. (#4238)\n- Ensured all callbacks are wrapped with exception handling to avoid silent errors. If `ConnectionApprovalCallback` throws, the connection is now denied instead of left pending until it times out. (#4161)\n- Issue where `NetworkTime` reported a `TickOffset` of almost a whole tick, instead of zero, for some times that land on a tick (for example 0.3 at a tick rate of 10), which put `TickWithPartial` one tick ahead or, in long sessions, `Tick` one tick behind. Times between minus one tick and zero now report tick -1 with a positive `TickOffset`, as other negative times do. (#4228)\n- Issue where bits written with `BitWriter` were lost when a later `BitWriter.TryBeginWriteBits` call in the same bitwise context grew the `FastBufferWriter`. The bytes written earlier in that context were replaced with zeros or uninitialized memory. (#4226)"
   },
   "upmCi": {
-    "footprint": "d46ac213ec068745a23464c4d57d35e803623415"
+    "footprint": "b00c59a56fe3607c3fd7401e285b866cd5a5596e"
   },
-  "documentationUrl": "https://docs.unity3d.com/Packages/com.unity.netcode.gameobjects@3.2/manual/index.html",
+  "documentationUrl": "https://docs.unity3d.com/Packages/com.unity.netcode.gameobjects@3.3/manual/index.html",
   "repository": {
     "url": "https://github.com/Unity-Technologies/com.unity.netcode.gameobjects.git",
     "type": "git",
-    "revision": "f872faf45cc40efdf52ea2743b58ab0865f91c5f"
+    "revision": "90f8df8d3e92c7df5137b574aac6e7395c981b91"
   }
 }
